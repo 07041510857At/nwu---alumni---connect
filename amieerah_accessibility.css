@@ -1,0 +1,34 @@
+/* Accessibility & Usability - AMIEERAH (UG22CSC1009) - A8 */
+:root {
+  --primary: #1a365d;
+  --text: #2d3748;
+  --bg: #ffffff;
+  --focus-ring: 3px solid #3182ce;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+}
+a:focus, button:focus, input:focus {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.alumni-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .alumni-card { grid-template-columns: 1fr; }
+}
