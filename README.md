@@ -19,5 +19,5 @@ Live: https://nwu-alumni-group11.onrender.com
 Render config: render.yaml
 Docker: Dockerfile
 GitHub: This repo shows 5 contributors across 2 weeks for C7
-- Contributed by danfulani17 (UG22CSC1004)
+
   
