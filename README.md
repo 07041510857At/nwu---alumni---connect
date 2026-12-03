@@ -20,6 +20,5 @@ Render config: render.yaml
 Docker: Dockerfile
 GitHub: This repo shows 5 contributors across 2 weeks for C7
 - Contributed by danfulani17 (UG22CSC1004)
-- Contributed by AMIEERAH (UGG22CSC1009)
 - Contributed by umarabdulhamid61-dot (UG20CSC1062)
   
