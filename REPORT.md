@@ -34,6 +34,7 @@ A5 Swagger + Tests: /api/docs + test_app.py
 ## 6. Testing
 Manual test: Register, Login as admin/alumni, Post job, Apply, Search directory
 Automated test: python test_app.py - all 3 tests pass
+Tested Live on Render on 4 Dec 2026: Admin login works, Jobs loaded via fetch(), Post Job works.
 
 ## 7. Challenges
 Render Dockerfile conflict (Node vs Flask) - fixed by deleting Dockerfile and forcing Python render.yaml
@@ -42,5 +43,5 @@ Phone-only development - solved with GitHub mobile file-by-file
 ## 8. Demo Accounts
 Admin: admin@nwu.edu.ng / Admin123!
 Alumni: alumni@nwu.edu.ng / Alumni123!
-Live URL: https://nwu-alumni-group11.onrender.com/
-GitHub: [paste your GitHub link]
+Live URL: https://nwu-alumni-group-11-api.onrender.com
+GitHub: https://github.com/07041510857At/nwu--alumni--connect
