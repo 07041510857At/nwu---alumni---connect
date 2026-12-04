@@ -1,15 +1,18 @@
-<!-- C5 Login UI - AMIEERAH - UG22CSC1009 Zainab Nuhu Bello -->
-<!DOCTYPE html>
-<html>
-<head><title>Login - NWU Alumni</title></head>
-<body style="font-family:Arial;background:#f4f4f9">
-  <div style="width:350px;margin:80px auto;padding:25px;background:white;border-radius:10px;">
-    <h2>Alumni Login (C5)</h2>
-    <form>
-      <input type="email" placeholder="University Email" required style="width:100%;padding:10px;margin:8px 0">
-      <input type="password" placeholder="Password" required style="width:100%;padding:10px;margin:8px 0">
-      <button type="submit" style="width:100%;padding:10px;background:#0a3d62;color:white">Login</button>
-    </form>
-  </div>
-</body>
-</html>
+<!DOCTYPE html><html><head><title>Login - NWU Alumni</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{background:#f0f0f0;font-family:Arial;display:flex;justify-content:center;padding-top:40px}.box{background:white;padding:25px;border-radius:10px;width:320px;box-shadow:0 0 10px #ccc}input{width:100%;padding:10px;margin:8px 0;box-sizing:border-box}button{width:100%;padding:12px;background:#0a3d62;color:white;border:none;cursor:pointer}#msg{text-align:center}</style></head>
+<body><div class="box"><h3>NWU Alumni Login</h3><p id="msg"></p>
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p style="text-align:center">No account? <a href="register.html">Register</a></p>
+<p style="font-size:12px;background:#eef;padding:10px">Demo - Admin: admin@nwu.edu.ng / Admin123!<br>Demo - Alumni: alumni@nwu.edu.ng / Alumni123!</p>
+<p style="text-align:center"><a href="jobs.html">Jobs</a> | <a href="directory.html">Directory</a></p></div>
+<script>
+async function login(){
+ let data={email:document.getElementById('email').value,password:document.getElementById('password').value};
+ let res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ let j=await res.json();
+ document.getElementById('msg').innerText=j.message||j.error;
+ if(res.ok){localStorage.setItem('user',JSON.stringify(j.user)); document.getElementById('msg').innerText='Welcome '+j.user.name+' ('+j.user.role+')'; setTimeout(()=>location.href='jobs.html',1000);}
+}
+</script></body></html>
