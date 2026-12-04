@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><title>Alumni Directory</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:Arial;background:#f0f0f0;padding:15px}.card{background:white;padding:15px;margin:10px 0;border-radius:8px}input{width:100%;padding:10px;box-sizing:border-box}</style></head>
+<body><h2>Alumni Directory</h2><p><a href="index.html">Home</a> | <a href="jobs.html">Jobs</a> | <a href="login.html">Login</a></p>
+<input id="search" placeholder="Search by name, course, year..." oninput="filterList()">
+<div id="list">Loading via API...</div>
+<script>
+let all=[];
+async function load(){let r=await fetch('/api/alumni');all=await r.json();show(all);}
+function show(data){document.getElementById('list').innerHTML=data.map(x=>`<div class="card"><b>${x.name}</b><br>${x.course||''} - ${x.grad_year||''}<br>${x.email}<br>Job: ${x.job_title||'N/A'}</div>`).join('')||'No alumni yet';}
+function filterList(){let q=document.getElementById('search').value.toLowerCase();show(all.filter(x=>(x.name+x.course+x.grad_year).toLowerCase().includes(q)));}
+load();
+</script></body></html>
