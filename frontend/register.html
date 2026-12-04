@@ -1,26 +1,22 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Join Now - NWU Alumni</title>
-<style>
-body{background:#f0f0f0;font-family:Arial;display:flex;justify-content:center;padding-top:50px}
-.box{background:white;padding:25px;border-radius:10px;width:320px;box-shadow:0 0 10px #ccc}
-input{width:100%;padding:10px;margin:8px 0;box-sizing:border-box}
-button{width:100%;padding:12px;background:#0a3d62;color:white;border:none;cursor:pointer}
-a{color:#0a3d62}
-</style>
-</head>
-<body>
-<div class="box">
-<h3>Join NWU Alumni (C5)</h3>
-<input type="text" placeholder="Full Name">
-<input type="email" placeholder="University Email">
-<input type="text" placeholder="Graduation Year">
-<input type="password" placeholder="Password">
-<input type="password" placeholder="Confirm Password">
-<button onclick="alert('Registration Successful! Welcome to NWU Alumni')">Register</button>
-<p style="text-align:center">Already have account? <a href="login.html">Login</a></p>
-<p style="text-align:center"><a href="index.html">Back to Home</a></p>
+<!DOCTYPE html><html><head><title>Register - NWU Alumni</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{background:#f0f0f0;font-family:Arial;display:flex;justify-content:center;padding-top:30px}.box{background:white;padding:25px;border-radius:10px;width:320px;box-shadow:0 0 10px #ccc}input{width:100%;padding:10px;margin:8px 0;box-sizing:border-box}button{width:100%;padding:12px;background:#0a3d62;color:white;border:none;cursor:pointer}#msg{color:red;text-align:center}</style></head>
+<body><div class="box"><h3>Join NWU Alumni (C5)</h3>
+<p id="msg"></p>
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="University Email">
+<input id="grad_year" placeholder="Graduation Year e.g 2024">
+<input id="course" placeholder="Course e.g CSC">
+<input id="password" type="password" placeholder="Password 8+ chars">
+<button onclick="register()">Register</button>
+<p style="text-align:center"><a href="login.html">Already have account? Login</a></p>
+<p style="text-align:center"><a href="jobs.html">View Jobs</a> | <a href="directory.html">Directory</a></p>
 </div>
-</body>
-</html>
+<script>
+async function register(){
+  let data={name:document.getElementById('name').value, email:document.getElementById('email').value, grad_year:document.getElementById('grad_year').value, course:document.getElementById('course').value, password:document.getElementById('password').value};
+  let res=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  let j=await res.json();
+  document.getElementById('msg').innerText=j.message||j.error;
+  if(res.ok) setTimeout(()=>location.href='login.html',1000);
+}
+</script></body></html>
