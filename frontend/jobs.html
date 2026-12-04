@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><title>Job Board</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:Arial;background:#f0f0f0;padding:15px}.card{background:white;padding:15px;margin:10px 0;border-radius:8px}input{width:100%;padding:10px;margin:5px 0;box-sizing:border-box}button{padding:10px;background:#0a3d62;color:white;border:none}</style></head>
+<body><h2>NWU Alumni Job Board</h2><p><a href="index.html">Home</a> | <a href="directory.html">Directory</a> | <a href="login.html">Login</a></p>
+<h3>Post a Job (Admin)</h3><input id="title" placeholder="Job Title"><input id="company" placeholder="Company"><input id="location" placeholder="Location e.g Kano"><input id="desc" placeholder="Description"><button onclick="postJob()">Post Job</button><p id="msg"></p>
+<h3>Available Jobs - Loaded via fetch() API</h3><div id="jobs">Loading...</div>
+<script>
+async function loadJobs(){let r=await fetch('/api/jobs');let j=await r.json();document.getElementById('jobs').innerHTML=j.map(x=>`<div class="card"><b>${x.title}</b><br>${x.company} - ${x.location}<br>${x.description||''}<br><button onclick="applyJob(${x.id})">Apply</button></div>`).join('')||'No jobs yet';}
+async function postJob(){let d={title:document.getElementById('title').value,company:document.getElementById('company').value,location:document.getElementById('location').value,description:document.getElementById('desc').value};let r=await fetch('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();document.getElementById('msg').innerText=j.message||j.error;loadJobs();}
+async function applyJob(id){let u=JSON.parse(localStorage.getItem('user')||'{"id":2}');let r=await fetch('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({job_id:id,user_id:u.id})});alert((await r.json()).message);}
+loadJobs();
+</script></body></html>
